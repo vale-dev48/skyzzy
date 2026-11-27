@@ -104,6 +104,7 @@ function newImage(width, height) {
   state.modified = false;
   refreshUi();
   fit();
+  replay(canvas, 'fresh');
 }
 
 async function openFile(file) {
@@ -169,6 +170,20 @@ function render() {
 }
 
 let fitted = true;
+
+/** Zoom morbido solo per i comandi a pulsante: i gesti restano immediati. */
+function smoothly(action) {
+  world.classList.add('smooth');
+  action();
+  clearTimeout(smoothly.timer);
+  smoothly.timer = setTimeout(() => world.classList.remove('smooth'), 300);
+}
+
+function replay(node, name) {
+  node.classList.remove(name);
+  void node.offsetWidth; // fa ripartire l'animazione CSS
+  node.classList.add(name);
+}
 
 function fit() {
   const { clientWidth: w, clientHeight: h } = stage;
@@ -443,6 +458,7 @@ function tap(p, e) {
 
 stage.addEventListener('pointerdown', (e) => {
   if (e.target === textbox || e.target.closest('.pill')) return;
+  world.classList.remove('smooth');
   e.preventDefault();
   closeMenu();
   stage.setPointerCapture(e.pointerId);
@@ -690,6 +706,7 @@ function buildOptions() {
 }
 
 let optionsKey = '';
+let optionsTool = '';
 
 function refreshUi() {
   for (const b of $('tools').children) b.classList.toggle('on', b.dataset.tool === state.tool);
@@ -704,6 +721,12 @@ function refreshUi() {
     const scroll = $('options').scrollLeft;
     buildOptions();
     $('options').scrollLeft = scroll;
+    // Entrata animata solo quando cambia strumento, non a ogni clic.
+    $('options').classList.remove('enter');
+    if (optionsTool !== state.tool) {
+      optionsTool = state.tool;
+      replay($('options'), 'enter');
+    }
   }
 }
 
@@ -873,10 +896,10 @@ $('dialogCancel').addEventListener('click', () => $('dialog').close('cancel'));
 $('undo').addEventListener('click', undo);
 $('redo').addEventListener('click', redo);
 $('save').addEventListener('click', save);
-$('zoomIn').addEventListener('click', () => zoomStep(1));
-$('zoomOut').addEventListener('click', () => zoomStep(-1));
-$('zoomReset').addEventListener('click', () => zoomTo(1));
-$('zoomFit').addEventListener('click', fit);
+$('zoomIn').addEventListener('click', () => smoothly(() => zoomStep(1)));
+$('zoomOut').addEventListener('click', () => smoothly(() => zoomStep(-1)));
+$('zoomReset').addEventListener('click', () => smoothly(() => zoomTo(1)));
+$('zoomFit').addEventListener('click', () => smoothly(fit));
 textbox.addEventListener('input', styleTextbox);
 $('openfile').addEventListener('change', (e) => {
   openFile(e.target.files[0]);

@@ -533,6 +533,18 @@ ApplicationWindow {
             anchors.bottomMargin: 12
             visible: canvas.tool !== "fill" && canvas.tool !== "picker" && canvas.tool !== "zoom"
 
+            // Entrata morbida quando cambia strumento.
+            transform: Translate { id: optionsSlide }
+            ParallelAnimation {
+                id: optionsEnter
+                NumberAnimation { target: options; property: "opacity"; from: 0; to: 1; duration: 200 }
+                NumberAnimation { target: optionsSlide; property: "y"; from: 12; to: 0; duration: 260; easing.type: Easing.OutBack }
+            }
+            Connections {
+                target: canvas
+                function onToolChanged() { optionsEnter.restart() }
+            }
+
             component Divider: Rectangle {
                 width: 13
                 height: 32
@@ -691,6 +703,9 @@ ApplicationWindow {
                     radius: 15
                     border.width: 3
                     border.color: "#ffffff"
+                    scale: wellArea.pressed ? 0.9 : 1
+                    Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+                    Behavior on color { ColorAnimation { duration: 220 } }
                     MouseArea {
                         id: wellArea
                         anchors.fill: parent
@@ -735,7 +750,9 @@ ApplicationWindow {
                         radius: swatchArea.containsMouse ? 5 : 9
                         color: modelData
                         border.color: "#40ffffff"
+                        scale: swatchArea.pressed ? 0.8 : swatchArea.containsMouse ? 1.18 : 1
                         Behavior on radius { NumberAnimation { duration: 120 } }
+                        Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
                         MouseArea {
                             id: swatchArea
                             anchors.fill: parent

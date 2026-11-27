@@ -21,6 +21,15 @@ Popup {
     padding: 24
     width: 380
 
+    enter: Transition {
+        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 160 }
+        NumberAnimation { property: "scale"; from: 0.9; to: 1; duration: 260; easing.type: Easing.OutBack }
+    }
+    exit: Transition {
+        NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 120 }
+        NumberAnimation { property: "scale"; from: 1; to: 0.95; duration: 120 }
+    }
+
     background: Rectangle {
         radius: Theme.radiusLarge
         color: Theme.shelf

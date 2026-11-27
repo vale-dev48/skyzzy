@@ -9,6 +9,8 @@ Rectangle {
     implicitHeight: 44
     radius: height / 2
     color: Theme.shelf
+    clip: true
+    Behavior on implicitWidth { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
 
     // Blocca i clic verso il foglio sottostante.
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onWheel: w => w.accepted = true }

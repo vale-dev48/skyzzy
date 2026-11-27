@@ -14,6 +14,9 @@ AbstractButton {
     focusPolicy: Qt.NoFocus
     hoverEnabled: true
     opacity: enabled ? 1 : 0.35
+    scale: down ? 0.9 : 1
+    Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack } }
+    Behavior on opacity { NumberAnimation { duration: 180 } }
 
     ToolTip.visible: hovered && tip.length > 0
     ToolTip.delay: 500

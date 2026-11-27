@@ -30,6 +30,17 @@
     li i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
     footer { padding: 24px 0 40px; color: #9aa4b2; font-size: 13px; text-align: center; }
     footer a { color: #8ab4f8; }
+    .button, li { transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), border-radius .25s; }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: scale(.95); }
+    li:hover { transform: translateY(-4px); }
+    li i { transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+    li:hover i { transform: scale(1.5); }
+    .hero h1, .hero p, .shot { animation: rise .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .hero p { animation-delay: .08s; }
+    .shot { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>

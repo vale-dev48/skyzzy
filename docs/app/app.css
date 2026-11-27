@@ -126,3 +126,44 @@ dialog h2 { font-size: 20px; font-weight: 500; margin-bottom: 16px; }
   #status { display: none; }
   #zoombar { bottom: 4px; right: 4px; padding: 2px; }
 }
+
+/* ---- Animazioni: brevi, con un piccolo rimbalzo ---------------------------- */
+:root { --spring: cubic-bezier(.3, 1.5, .5, 1); --ease: cubic-bezier(.2, .8, .2, 1); }
+.chip { transition: background .15s, color .15s, border-radius .25s var(--spring), transform .18s var(--spring), opacity .2s; }
+.chip:active:not(:disabled) { transform: scale(.9); }
+.tool { transition: border-radius .25s var(--spring), background .18s, color .18s, transform .22s var(--spring); }
+.tool svg { transition: transform .25s var(--spring); }
+@media (hover: hover) {
+  .tool:hover { transform: translateY(-3px); }
+  .tool:hover svg { transform: scale(1.14) rotate(-6deg); }
+  #palette button:hover { transform: scale(1.18); }
+}
+.tool:active { transform: scale(.88); }
+.tool.on svg { animation: wiggle .42s var(--ease); }
+.tool.on::after { animation: grow .3s var(--spring); }
+#palette button { transition: transform .2s var(--spring), border-radius .2s; }
+#palette button:active { transform: scale(.8); }
+.well { transition: background .25s, transform .2s var(--spring); }
+.well:active { transform: scale(.9); }
+#options.enter > * { animation: rise .26s var(--ease) backwards; }
+#options.enter > :nth-child(2) { animation-delay: .015s; }
+#options.enter > :nth-child(3) { animation-delay: .03s; }
+#options.enter > :nth-child(4) { animation-delay: .045s; }
+#options.enter > :nth-child(n+5) { animation-delay: .06s; }
+.menu { transform-origin: top left; animation: pop .2s var(--ease); }
+dialog[open] { animation: pop .26s var(--spring); }
+dialog[open]::backdrop { animation: fade .22s ease; }
+#world.smooth { transition: transform .28s var(--ease); }
+#canvas.fresh { animation: pop .3s var(--ease); }
+#topbar { animation: drop .4s var(--ease) backwards; }
+#shelf { animation: rise-shelf .45s var(--ease) backwards; }
+@keyframes wiggle { 35% { transform: rotate(-14deg) scale(1.2); } 70% { transform: rotate(6deg); } }
+@keyframes grow { from { width: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rise-shelf { from { opacity: 0; transform: translateY(100%); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}
