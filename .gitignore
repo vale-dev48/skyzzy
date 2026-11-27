@@ -1,0 +1,7 @@
+build/
+dist/
+.claude/
+# Note personali: restano solo in locale.
+obsidian/
+.qt/
+*.user

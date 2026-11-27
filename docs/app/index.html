@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#07090e">
+  <title>Skyzzy — disegna online</title>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <a href="../" title="Sito Skyzzy"><img src="../assets/logo.png" alt="Skyzzy" width="26" height="26"></a>
+      <strong id="filename">Senza titolo</strong>
+      <nav id="menubar">
+        <button class="chip" data-menu="file">File</button>
+        <button class="chip" data-menu="edit">Modifica</button>
+        <button class="chip" data-menu="image">Immagine</button>
+        <button class="chip" data-menu="view">Visualizza</button>
+      </nav>
+      <span class="grow"></span>
+      <button class="chip dark" id="undo" data-icon="undo" title="Annulla (Ctrl+Z)" aria-label="Annulla"></button>
+      <button class="chip dark" id="redo" data-icon="redo" title="Ripeti (Ctrl+Y)" aria-label="Ripeti"></button>
+      <button class="chip" id="burger" data-menu="all" data-icon="menu" aria-label="Menu"></button>
+    </header>
+
+    <main id="stage">
+      <div id="world">
+        <canvas id="canvas"></canvas>
+        <canvas id="floating" hidden></canvas>
+        <canvas id="layer"></canvas>
+        <div id="selection" hidden></div>
+        <textarea id="textbox" hidden spellcheck="false" aria-label="Testo da inserire"></textarea>
+      </div>
+      <div id="status" class="pill"></div>
+      <div id="zoombar" class="pill">
+        <button class="chip" id="zoomOut" data-icon="minus" aria-label="Riduci"></button>
+        <button class="chip" id="zoomReset" aria-label="Dimensioni reali">100%</button>
+        <button class="chip" id="zoomIn" data-icon="plus" aria-label="Ingrandisci"></button>
+        <button class="chip" id="zoomFit" data-icon="fit" aria-label="Adatta"></button>
+      </div>
+    </main>
+
+    <div id="optionsrow"><div id="options" class="pill"></div></div>
+
+    <footer id="shelf">
+      <div id="colors">
+        <div id="wells">
+          <label class="well" id="well2" title="Colore 2"><input type="color" id="color2" value="#ffffff"></label>
+          <label class="well" id="well1" title="Colore 1"><input type="color" id="color1" value="#1f1f1f"></label>
+        </div>
+        <div id="palette"></div>
+      </div>
+      <div id="tools"></div>
+      <button class="tool" id="save" data-icon="save" title="Salva (Ctrl+S)" aria-label="Salva"></button>
+    </footer>
+  </div>
+
+  <div id="menu" class="menu" hidden></div>
+  <input type="file" id="openfile" accept="image/*" hidden>
+
+  <dialog id="dialog">
+    <form method="dialog">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody"></div>
+      <div class="actions">
+        <button class="chip dark" type="button" id="dialogCancel">Annulla</button>
+        <button class="chip primary" value="ok" id="dialogOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

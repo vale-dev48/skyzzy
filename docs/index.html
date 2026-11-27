@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="Skyzzy: disegna online da computer, tablet e telefono. Gratis, senza installare nulla.">
+  <title>Skyzzy — disegna dal browser</title>
+  <link rel="icon" href="assets/logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #07090e; color: #eef0f3; line-height: 1.5;
+      font-family: "Google Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    .wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
+    header strong { font-size: 18px; }
+    header a { margin-left: auto; color: #9aa4b2; text-decoration: none; }
+    header a:hover { color: #eef0f3; }
+    .hero { text-align: center; padding: 48px 0 36px; }
+    h1 { font-size: clamp(32px, 7vw, 60px); line-height: 1.1; font-weight: 600; text-wrap: balance; }
+    .hero p { max-width: 34em; margin: 18px auto 28px; color: #9aa4b2; font-size: 17px; }
+    .button { display: inline-block; padding: 14px 28px; margin: 4px; border-radius: 999px; text-decoration: none;
+      background: #8ab4f8; color: #06214a; font-weight: 600; transition: border-radius .2s; }
+    .button:hover { border-radius: 16px; }
+    .button.dark { background: #222a3a; color: #eef0f3; }
+    .shot { display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid #39435a; }
+    ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 40px 0; }
+    li { background: #222a3a; border-radius: 24px; padding: 22px; color: #9aa4b2; }
+    li b { display: flex; align-items: center; gap: 10px; color: #eef0f3; margin-bottom: 6px; font-size: 17px; }
+    li i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+    footer { padding: 24px 0 40px; color: #9aa4b2; font-size: 13px; text-align: center; }
+    footer a { color: #8ab4f8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/logo.png" alt="" width="34" height="34">
+      <strong>Skyzzy</strong>
+      <a href="https://github.com/vale-dev48/skyzzy">GitHub</a>
+    </header>
+
+    <section class="hero">
+      <h1>Disegna subito, ovunque.</h1>
+      <p>Skyzzy è un programma di disegno con uno stile ispirato a Googlebook OS. Si apre nel browser di computer, tablet e telefono: non c'è niente da installare.</p>
+      <a class="button" href="app/">Apri Skyzzy</a>
+      <a class="button dark" href="https://github.com/vale-dev48/skyzzy">Codice sorgente</a>
+    </section>
+
+    <img class="shot" src="assets/screenshot.png" width="1280" height="800"
+         alt="La finestra di Skyzzy con un foglio, forme colorate e la barra degli strumenti in basso">
+
+    <ul>
+      <li style="--c:#1a73e8"><b><i></i>Pennelli e forme</b>Matita, cinque pennelli, dodici forme, secchiello, testo e gomma.</li>
+      <li style="--c:#1e8e3e"><b><i></i>Fatto per il tocco</b>Un dito disegna, due dita spostano e ingrandiscono.</li>
+      <li style="--c:#f9ab00"><b><i></i>I tuoi file restano tuoi</b>Le immagini non vengono caricate su nessun server.</li>
+      <li style="--c:#ea4335"><b><i></i>Anche per Windows</b>La versione desktop è scritta in C++ e Qt: il codice è su GitHub.</li>
+    </ul>
+
+    <footer>Skyzzy è un progetto indipendente, non affiliato a Google.</footer>
+  </div>
+</body>
+</html>
